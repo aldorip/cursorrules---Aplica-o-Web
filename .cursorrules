@@ -1,0 +1,370 @@
+# Cursor Rules for Web Application Development
+
+## General Coding Standards
+
+### Code Style
+- Use consistent indentation (2 or 4 spaces, no tabs)
+- Keep lines under 100 characters when possible
+- Use meaningful variable and function names (camelCase for variables/functions, PascalCase for classes/components)
+- Write self-documenting code with clear naming conventions
+- Add comments only when necessary to explain "why", not "what"
+
+### Code Organization
+- Follow the Single Responsibility Principle (SRP)
+- Keep functions small and focused (ideally under 20 lines)
+- Organize imports alphabetically and group by type (external, internal, relative)
+- Use consistent file and folder naming conventions
+- Separate concerns: business logic, UI, data access, utilities
+
+## HTML Best Practices
+
+### Semantic HTML
+- Always use semantic HTML5 elements (`<header>`, `<nav>`, `<main>`, `<article>`, `<section>`, `<aside>`, `<footer>`)
+- Use appropriate heading hierarchy (h1-h6)
+- Use `<button>` for actions and `<a>` for navigation
+- Include proper meta tags for SEO and accessibility
+
+### Accessibility
+- Always include `alt` attributes for images
+- Use ARIA labels when necessary
+- Ensure proper keyboard navigation (tab order, focus states)
+- Maintain color contrast ratios (WCAG AA minimum: 4.5:1 for text)
+- Use semantic form elements with proper labels
+- Test with screen readers
+
+## CSS/Styling Guidelines
+
+### CSS Organization
+- Use CSS methodologies like BEM, SMACSS, or CSS Modules
+- Avoid deep nesting (max 3 levels)
+- Use CSS custom properties (variables) for theming
+- Mobile-first approach for responsive design
+- Prefer flexbox and grid over floats
+
+### Performance
+- Minimize CSS file size
+- Use CSS preprocessing (Sass, Less) or PostCSS when needed
+- Avoid inline styles except for dynamic values
+- Use CSS containment for better performance
+- Lazy load non-critical CSS
+
+### Modern CSS
+- Use modern CSS features (Grid, Flexbox, Custom Properties)
+- Consider using Tailwind CSS or similar utility-first frameworks
+- Implement dark mode support when applicable
+
+## JavaScript/TypeScript Guidelines
+
+### Modern JavaScript (ES6+)
+- Use `const` by default, `let` when reassignment is needed, avoid `var`
+- Use arrow functions for anonymous functions
+- Use template literals for string interpolation
+- Destructure objects and arrays when appropriate
+- Use spread operator for copying and merging
+- Use async/await over promise chains
+
+### TypeScript
+- Enable strict mode in tsconfig.json
+- Define interfaces/types for all data structures
+- Avoid using `any` type; use `unknown` if type is truly unknown
+- Use union types and type guards
+- Leverage type inference when appropriate
+- Document complex types with JSDoc comments
+
+### Error Handling
+- Always handle errors properly (try-catch, error boundaries)
+- Provide meaningful error messages
+- Log errors appropriately for debugging
+- Never swallow errors silently
+- Validate user input and external data
+
+### Async Operations
+- Always handle promise rejections
+- Use Promise.all() for concurrent operations
+- Implement proper loading and error states
+- Avoid callback hell
+- Consider using abort controllers for cancellable requests
+
+## Framework-Specific Guidelines
+
+### React
+- Use functional components with hooks
+- Follow hooks rules (don't call hooks conditionally)
+- Memoize expensive calculations with `useMemo`
+- Memoize callback functions with `useCallback`
+- Use `React.memo` for expensive components
+- Keep components small and reusable
+- Lift state up when needed, or use context/state management
+- Use proper prop types or TypeScript interfaces
+- Clean up effects (return cleanup function from useEffect)
+
+### Vue
+- Use Composition API over Options API for new code
+- Follow Vue 3 best practices
+- Use `<script setup>` syntax
+- Properly define props and emits
+- Use computed properties for derived state
+- Keep template logic simple
+
+### Angular
+- Follow Angular style guide
+- Use reactive forms over template-driven forms
+- Implement proper dependency injection
+- Use OnPush change detection strategy when possible
+- Unsubscribe from observables properly
+
+## State Management
+
+### General
+- Keep state as local as possible
+- Use global state only when necessary
+- Implement proper state normalization
+- Avoid prop drilling (use context or state management)
+
+### State Management Libraries
+- Redux: Follow Redux Toolkit patterns, use slices
+- MobX: Keep stores simple and observable
+- Zustand/Jotai: Prefer atomic state management
+- Context API: Don't overuse, split contexts by concern
+
+## API Integration
+
+### HTTP Requests
+- Use axios or fetch for HTTP requests
+- Implement proper error handling
+- Use environment variables for API endpoints
+- Implement request/response interceptors
+- Add timeout and retry logic
+- Handle loading and error states in UI
+
+### GraphQL
+- Use typed queries and mutations
+- Implement proper caching strategies
+- Handle errors gracefully
+- Use fragments for reusable query parts
+
+## Performance Optimization
+
+### Bundle Size
+- Use code splitting and lazy loading
+- Tree shake unused code
+- Analyze bundle size regularly
+- Use dynamic imports for large components
+
+### Runtime Performance
+- Implement virtualization for long lists
+- Debounce/throttle expensive operations
+- Optimize re-renders (React.memo, useMemo, useCallback)
+- Use Web Workers for heavy computations
+- Implement proper pagination
+
+### Assets
+- Optimize images (use WebP, proper sizing, lazy loading)
+- Use CDN for static assets
+- Implement proper caching strategies
+- Minimize and compress assets
+
+## Security Best Practices
+
+### General Security
+- Never expose sensitive data (API keys, secrets) in frontend code
+- Use environment variables for configuration
+- Implement proper authentication and authorization
+- Validate all user input
+- Sanitize data before rendering (prevent XSS)
+- Use HTTPS only
+- Implement CSRF protection
+- Set proper Content Security Policy (CSP) headers
+
+### Data Handling
+- Never trust client-side data
+- Implement rate limiting
+- Use secure storage (httpOnly cookies for tokens)
+- Encrypt sensitive data
+- Implement proper session management
+
+## Testing Guidelines
+
+### Unit Tests
+- Write tests for all business logic
+- Aim for at least 80% code coverage
+- Use descriptive test names
+- Follow AAA pattern (Arrange, Act, Assert)
+- Mock external dependencies
+- Test edge cases and error scenarios
+
+### Integration Tests
+- Test component interactions
+- Test API integrations
+- Test user workflows
+- Use realistic test data
+
+### E2E Tests
+- Test critical user paths
+- Use tools like Cypress, Playwright, or Selenium
+- Keep E2E tests maintainable
+- Run E2E tests in CI/CD pipeline
+
+### Testing Libraries
+- Jest for unit testing
+- React Testing Library / Vue Test Utils for component testing
+- Mock Service Worker (MSW) for API mocking
+- Cypress or Playwright for E2E testing
+
+## Documentation
+
+### Code Documentation
+- Document all public APIs
+- Use JSDoc or TSDoc comments
+- Keep documentation up to date
+- Document complex algorithms or business logic
+- Add README files for major features/modules
+
+### Project Documentation
+- Maintain up-to-date README.md
+- Document setup and installation steps
+- Document environment variables
+- Include architecture diagrams when helpful
+- Document deployment process
+
+## Git Practices
+
+### Commits
+- Write clear, descriptive commit messages
+- Use conventional commits format (feat:, fix:, docs:, etc.)
+- Keep commits atomic and focused
+- Avoid committing commented-out code or console.logs
+
+### Branches
+- Use feature branches for development
+- Keep main/master branch stable
+- Follow a branching strategy (Git Flow, GitHub Flow)
+- Delete merged branches
+
+## Build and Deployment
+
+### Build Process
+- Use proper build tools (Vite, Webpack, Parcel, etc.)
+- Configure for production builds
+- Enable minification and compression
+- Generate source maps for debugging
+
+### Environment Management
+- Use separate environments (dev, staging, production)
+- Use environment variables for configuration
+- Never commit secrets or credentials
+- Use .env files with proper .gitignore
+
+### CI/CD
+- Implement automated testing in CI
+- Run linting and type checking
+- Automate deployments
+- Implement proper rollback strategies
+
+## Tooling
+
+### Linting and Formatting
+- Use ESLint for JavaScript/TypeScript
+- Use Prettier for code formatting
+- Configure pre-commit hooks (husky)
+- Use Stylelint for CSS
+
+### Development Tools
+- Use TypeScript for type safety
+- Use a bundler (Vite, Webpack, etc.)
+- Use hot module replacement (HMR) for development
+- Use browser DevTools for debugging
+
+### Package Management
+- Use npm, yarn, or pnpm consistently
+- Keep dependencies up to date
+- Audit dependencies for security vulnerabilities
+- Use lock files (package-lock.json, yarn.lock)
+
+## Accessibility (a11y)
+
+### WCAG Compliance
+- Follow WCAG 2.1 Level AA guidelines
+- Test with screen readers (NVDA, JAWS, VoiceOver)
+- Ensure keyboard navigation works properly
+- Provide text alternatives for non-text content
+- Ensure sufficient color contrast
+
+### Best Practices
+- Use semantic HTML
+- Provide focus indicators
+- Support keyboard navigation
+- Add ARIA attributes when necessary
+- Test with accessibility tools (axe, Lighthouse)
+
+## Browser Compatibility
+
+### Cross-Browser Testing
+- Test on major browsers (Chrome, Firefox, Safari, Edge)
+- Use feature detection over browser detection
+- Implement progressive enhancement
+- Use polyfills when necessary
+- Check caniuse.com for feature support
+
+### Mobile Support
+- Implement responsive design
+- Test on real devices when possible
+- Use mobile-first approach
+- Optimize for touch interactions
+- Consider offline functionality (PWA)
+
+## Internationalization (i18n)
+
+### Best Practices
+- Externalize all user-facing strings
+- Use i18n libraries (i18next, react-intl)
+- Support RTL languages if needed
+- Format dates, numbers, and currencies properly
+- Test with different locales
+
+## Monitoring and Analytics
+
+### Error Monitoring
+- Implement error tracking (Sentry, Bugsnag)
+- Log errors with proper context
+- Set up alerts for critical errors
+- Monitor performance metrics
+
+### Analytics
+- Implement analytics (Google Analytics, Mixpanel)
+- Track user interactions
+- Monitor conversion funnels
+- Respect user privacy (GDPR, CCPA)
+
+## Performance Metrics
+
+### Core Web Vitals
+- Monitor Largest Contentful Paint (LCP)
+- Monitor First Input Delay (FID)
+- Monitor Cumulative Layout Shift (CLS)
+- Use Lighthouse for audits
+- Aim for good scores on all metrics
+
+---
+
+## Quick Checklist for Every Feature
+
+- [ ] Code follows style guide and is properly formatted
+- [ ] TypeScript types are properly defined (no `any`)
+- [ ] Accessible (keyboard navigation, ARIA labels, alt text)
+- [ ] Responsive design implemented (mobile-first)
+- [ ] Error handling implemented
+- [ ] Loading states implemented
+- [ ] Unit tests written and passing
+- [ ] Code reviewed and approved
+- [ ] No console.logs or debugging code
+- [ ] No hardcoded values (use constants/config)
+- [ ] Documentation updated
+- [ ] Security considerations addressed
+- [ ] Performance optimized
+- [ ] Cross-browser tested
+- [ ] No linting errors or warnings
+
+---
+
+*These rules should be followed consistently across the entire web application codebase to ensure high quality, maintainable, and accessible code.*
